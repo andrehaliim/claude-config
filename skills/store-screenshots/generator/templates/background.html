@@ -1,0 +1,30 @@
+<!--
+  Background shared by every layout, inserted by generate.py through the
+  background placeholder at the start of the body.
+  A target's frames are slices of one panorama: .pano-inner is as wide as
+  all of them together and is shifted left by this frame's index, so
+  whatever is drawn across a frame's edge continues in the next frame.
+  A banner is a panorama of one frame.
+  Placeholders: frames, frame_index, decor (decor.html, already filled).
+  The gradient runs top to bottom so it is the same in every frame; the
+  glows repeat every two frames, centered on the frame edges.
+-->
+<style>
+.pano { position: absolute; inset: 0; overflow: hidden; }
+
+.pano-inner {
+  position: absolute;
+  top: 0;
+  left: calc({{frame_index}} * -100vw);
+  width: calc({{frames}} * 100vw);
+  height: 100%;
+  background:
+    radial-gradient(calc(900 * var(--u)) calc(700 * var(--u)) at 50% 8%, var(--glow-1), transparent 60%) 0 0 / 200vw 100% repeat-x,
+    radial-gradient(calc(800 * var(--u)) calc(900 * var(--u)) at 0% 100%, var(--glow-2), transparent 65%) 0 0 / 200vw 100% repeat-x,
+    radial-gradient(calc(800 * var(--u)) calc(900 * var(--u)) at 100% 100%, var(--glow-2), transparent 65%) 0 0 / 200vw 100% repeat-x,
+    linear-gradient(180deg, var(--bg-start) 0%, var(--bg-mid) 45%, var(--bg-end) 100%);
+}
+</style>
+<div class="pano"><div class="pano-inner">
+{{decor}}
+</div></div>

@@ -1,0 +1,23 @@
+<!--
+  One phone: frame, optional status bar and the screenshot. Inserted by
+  generate.py through the device placeholder (device_1 and device_2 on
+  banners).
+  Placeholders: device_class, crop, statusbar_color, shot.
+  device_class comes from the target's "device": android, android punch,
+  iphone, iphone notch or iphone island. Styles are in device.css.
+-->
+<div class="device {{device_class}}" style="--crop: {{crop}}">
+  <i class="btn a"></i><i class="btn b"></i><i class="btn c"></i><i class="btn d"></i>
+  <div class="screen">
+    <div class="statusbar" data-color="{{statusbar_color}}">
+      <span class="time"></span>
+      <span class="icons">
+        <svg viewBox="0 0 18 12"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg>
+        <svg viewBox="0 0 16 12"><path d="M8 12 .6 3.6a11 11 0 0 1 14.8 0z"/></svg>
+        <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="18" height="7" rx="1.5"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg>
+      </span>
+      <span class="cutout"></span>
+    </div>
+    <img class="shot" src="{{shot}}">
+  </div>
+</div>

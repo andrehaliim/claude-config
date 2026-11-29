@@ -1,0 +1,122 @@
+/*
+  Phone frames for device.html, inserted by generate.py as {{device_css}}.
+  Every size derives from --dw, the phone's width, which the page sets on
+  .device; --crop (set by device.html) is the screenshot's status bar
+  height as a percentage of its width.
+
+  android and iphone are plain: the status bar is trimmed off and the
+  screen starts at the app. With punch, notch or island the trimmed bar is
+  replaced by a drawn one of the same height, so the camera never covers
+  the app. device.js colors that bar from the screenshot.
+*/
+
+.device {
+  --bezel: calc(var(--dw) * 0.02);
+  --radius: calc(var(--dw) * 0.09);
+  --bar-min: calc(var(--dw) * 0.085);
+  --sw: calc(var(--dw) - 2 * var(--bezel));
+  --crop-h: calc(var(--sw) * var(--crop) / 100);
+  --sb: max(var(--crop-h), var(--bar-min));
+  position: relative;
+  width: var(--dw);
+  padding: var(--bezel);
+  border-radius: var(--radius);
+  background: var(--device);
+  box-shadow:
+    0 0 0 calc(var(--dw) * 0.004) var(--device-edge),
+    0 calc(var(--dw) * 0.08) calc(var(--dw) * 0.16) rgba(0, 0, 0, 0.45);
+}
+
+.device.iphone {
+  --bezel: calc(var(--dw) * 0.026);
+  --radius: calc(var(--dw) * 0.135);
+  --bar-min: calc(var(--dw) * 0.125);
+}
+
+.device .screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - var(--bezel));
+}
+
+/* The negative margin slides the screenshot's own status bar out of
+   sight: off the top of the screen, or under the drawn bar. */
+.device .shot { display: block; width: 100%; margin-top: calc(-1 * var(--crop-h)); }
+
+/* Side buttons. */
+.device .btn {
+  position: absolute;
+  width: calc(var(--dw) * 0.009);
+  background: var(--device-edge);
+}
+
+.device .btn.a, .device .btn.b { right: calc(var(--dw) * -0.012); border-radius: 0 99px 99px 0; }
+
+.device .btn.c, .device .btn.d { left: calc(var(--dw) * -0.012); border-radius: 99px 0 0 99px; }
+
+.device.android .btn.a { top: calc(var(--dw) * 0.40); height: calc(var(--dw) * 0.22); }
+
+.device.android .btn.b { top: calc(var(--dw) * 0.70); height: calc(var(--dw) * 0.11); }
+
+.device.android .btn.c, .device.android .btn.d, .device.iphone .btn.b { display: none; }
+
+.device.iphone .btn.a { top: calc(var(--dw) * 0.52); height: calc(var(--dw) * 0.20); }
+
+.device.iphone .btn.c { top: calc(var(--dw) * 0.44); height: calc(var(--dw) * 0.12); }
+
+.device.iphone .btn.d { top: calc(var(--dw) * 0.60); height: calc(var(--dw) * 0.12); }
+
+/* Drawn status bar, only with a camera cutout. */
+.device .statusbar {
+  display: none;
+  position: relative;
+  z-index: 1;
+  height: var(--sb);
+  padding: 0 calc(var(--sw) * 0.07);
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: calc(var(--sb) * 0.38);
+  font-weight: 600;
+  line-height: 1;
+  background: #000;
+  color: #fff;
+}
+
+.device.punch .statusbar, .device.notch .statusbar, .device.island .statusbar { display: flex; }
+
+.device.android .time::before { content: "9:30"; }
+
+.device.iphone .time::before { content: "9:41"; }
+
+.device .icons { display: flex; align-items: center; gap: calc(var(--sb) * 0.09); }
+
+.device .icons svg { display: block; height: calc(var(--sb) * 0.27); fill: currentColor; }
+
+.device .cutout {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+}
+
+.device.punch .cutout {
+  top: calc(var(--sb) * 0.29);
+  width: calc(var(--sb) * 0.42);
+  height: calc(var(--sb) * 0.42);
+  border-radius: 50%;
+}
+
+.device.island .cutout {
+  top: calc(var(--sb) * 0.22);
+  width: calc(var(--sb) * 1.9);
+  height: calc(var(--sb) * 0.56);
+  border-radius: 999px;
+}
+
+.device.notch .cutout {
+  top: 0;
+  width: calc(var(--sw) * 0.42);
+  height: calc(var(--sb) * 0.62);
+  border-radius: 0 0 calc(var(--sb) * 0.3) calc(var(--sb) * 0.3);
+}

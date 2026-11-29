@@ -6,7 +6,7 @@ Personal Claude Code rules and skills, shared across PCs.
 |---|---|
 | `rules/general.md` | All projects: language, plan before changes, code review, commit message, git |
 | `rules/flutter.md` | Flutter/Dart projects only (those with a `pubspec.yaml`) |
-| `skills/store-screenshots/` | `/store-screenshots`: framed Play Store / App Store screenshots and a store banner |
+| `skills/store-screenshots/` | `/store-screenshots init`, `render`, `update`: framed screenshots and banners per store (Play Store, App Store, others) |
 
 Claude Code loads every `.md` file in `~/.claude/rules/` in every session, so `~/.claude/rules` is a junction to this repo's `rules/` folder.
 

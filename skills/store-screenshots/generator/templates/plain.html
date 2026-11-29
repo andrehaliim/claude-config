@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  Store frame without a device: caption on top, the whole screenshot
+  below with rounded corners. Layout for targets that are not phones
+  (desktop, tablet, TV), set with "layout": "plain" in config.json.
+  Placeholders: theme, background, shot, title, subtitle, crop_px,
+  source_width.
+  crop_px is the target's crop_top: that many rows (in source_width
+  pixels) are trimmed off the top of the screenshot.
+  Sizes are in units of 1/1080 of the frame's short side (--u).
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+{{theme}}
+
+:root { --u: calc(100vmin / 1080); }
+
+* { margin: 0; box-sizing: border-box; }
+
+html, body { width: 100vw; height: 100vh; overflow: hidden; }
+
+body {
+  position: relative;
+  font-family: var(--font-body);
+  color: var(--title);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.caption {
+  position: relative;
+  padding: calc(70 * var(--u)) calc(80 * var(--u)) 0;
+  text-align: center;
+}
+
+h1 {
+  font-size: calc(64 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: calc(-1 * var(--u));
+}
+
+p {
+  margin-top: calc(18 * var(--u));
+  font-size: calc(32 * var(--u));
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--subtitle);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(50 * var(--u)) calc(80 * var(--u)) calc(70 * var(--u));
+}
+
+canvas {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: calc(24 * var(--u));
+  box-shadow:
+    0 0 0 calc(2 * var(--u)) var(--device-edge),
+    0 calc(40 * var(--u)) calc(90 * var(--u)) rgba(0, 0, 0, 0.4);
+}
+</style>
+</head>
+<body>
+  {{background}}
+  <div class="caption">
+    <h1>{{title}}</h1>
+    <p>{{subtitle}}</p>
+  </div>
+  <div class="stage"><img class="shot" src="{{shot}}"></div>
+<script>
+// Redraws the screenshot without its top rows, so the box that gets
+// fitted into the stage is the cropped picture, not the original.
+const img = document.querySelector('img.shot');
+function crop() {
+  const top = Math.round({{crop_px}} * img.naturalWidth / {{source_width}});
+  const canvas = document.createElement('canvas');
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight - top;
+  canvas.getContext('2d').drawImage(img, 0, -top);
+  img.replaceWith(canvas);
+}
+if (img.complete) crop();
+else img.onload = crop;
+</script>
+</body>
+</html>

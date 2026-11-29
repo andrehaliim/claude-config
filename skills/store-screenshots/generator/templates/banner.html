@@ -1,11 +1,17 @@
 <!doctype html>
 <!--
-  Landscape banner (1920x1080): app icon and name, a two-line tagline and
-  a subtitle on the left, two phones on the right.
-  Placeholders: theme, icon, app_name, crop, tagline_1, tagline_2 (the
-  second line, in --accent), tagline_sub, shot_1 (back phone) and
-  shot_2 (front phone). Both shots are app screens; crop trims the
-  status bar.
+  Landscape banner: app icon and name, a two-line tagline and a subtitle
+  on the left, two phones on the right. Rendered once per size in a
+  target's "banners" (e.g. 1920x1080, or Play's 1024x500 feature graphic).
+  Placeholders: theme, background, device_css, device_js, icon, app_name,
+  tagline_1, tagline_2 (the second line, in --accent), tagline_sub,
+  device_1 (back phone), device_2 (front phone), source_width, crop_px.
+  Both phones show app screens in the target's device frame. shot_1 and
+  shot_2 hold the bare screenshots for templates that frame them
+  differently.
+  Sizes are in units of 1/1080 of the banner's height (--u). The copy is
+  anchored left and the phones right, so the layout needs a banner at
+  least as wide as 16:9.
 -->
 <html>
 <head>
@@ -13,95 +19,85 @@
 <style>
 {{theme}}
 
+:root { --u: calc(100vmin / 1080); }
+
 * { margin: 0; box-sizing: border-box; }
 
-html, body { width: 1920px; height: 1080px; overflow: hidden; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; }
 
 body {
   position: relative;
   font-family: var(--font-body);
   color: var(--title);
-  background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
 }
 
-.bubble { position: absolute; border-radius: 50%; background: var(--blob-1); }
+.copy {
+  position: absolute;
+  left: calc(120 * var(--u));
+  top: calc(230 * var(--u));
+  width: calc(940 * var(--u));
+}
 
-.bubble.soft { background: var(--blob-2); }
-
-.bubble.a { width: 900px; height: 900px; top: -380px; right: -260px; }
-
-.bubble.b { width: 640px; height: 640px; bottom: -340px; left: -220px; }
-
-.bubble.c { width: 120px; height: 120px; top: 120px; left: 860px; }
-
-.bubble.d { width: 70px; height: 70px; bottom: 140px; left: 900px; }
-
-.copy { position: absolute; left: 120px; top: 230px; width: 940px; }
-
-.brand { display: flex; align-items: center; gap: 30px; }
+.brand { display: flex; align-items: center; gap: calc(30 * var(--u)); }
 
 .brand img {
-  width: 128px;
-  height: 128px;
-  border-radius: 32px;
-  box-shadow: 0 0 0 3px var(--icon-ring), 0 16px 40px rgba(15, 42, 54, 0.12);
+  width: calc(128 * var(--u));
+  height: calc(128 * var(--u));
+  border-radius: calc(32 * var(--u));
+  box-shadow:
+    0 0 0 calc(3 * var(--u)) var(--icon-ring),
+    0 calc(16 * var(--u)) calc(40 * var(--u)) rgba(15, 42, 54, 0.12);
 }
 
 .brand span {
   font-family: var(--font-brand);
   font-style: var(--brand-style);
   font-weight: var(--brand-weight);
-  font-size: 60px;
+  font-size: calc(60 * var(--u));
 }
 
 h1 {
-  margin-top: 64px;
-  font-size: 84px;
+  margin-top: calc(64 * var(--u));
+  font-size: calc(84 * var(--u));
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -2px;
+  letter-spacing: calc(-2 * var(--u));
 }
 
 h1 .key { display: block; color: var(--accent); }
 
 p {
-  margin-top: 40px;
-  width: 800px;
-  font-size: 36px;
+  margin-top: calc(40 * var(--u));
+  width: calc(800 * var(--u));
+  font-size: calc(36 * var(--u));
   font-weight: 500;
   line-height: 1.45;
   color: var(--subtitle);
 }
 
-.phone {
-  position: absolute;
-  width: 440px;
-  padding: 12px;
-  border-radius: 62px;
-  background: var(--device);
-  box-shadow: 0 0 0 3px var(--device-edge), 0 40px 90px rgba(15, 42, 54, 0.25);
-}
+.phone { position: absolute; }
 
-.phone.back { left: 1100px; top: 190px; }
+.phone.back { right: calc(380 * var(--u)); top: calc(190 * var(--u)); }
 
-.phone.front { left: 1440px; top: 90px; }
+.phone.front { right: calc(40 * var(--u)); top: calc(90 * var(--u)); }
 
-.screen { overflow: hidden; border-radius: 50px; }
+.device { --dw: calc(440 * var(--u)); }
 
-.screen img { display: block; width: 100%; margin-top: calc(-1 * {{crop}}%); }
+{{device_css}}
 </style>
 </head>
 <body>
-  <div class="bubble a"></div>
-  <div class="bubble soft b"></div>
-  <div class="bubble soft c"></div>
-  <div class="bubble d"></div>
+  {{background}}
   <div class="copy">
     <div class="brand"><img src="{{icon}}"><span>{{app_name}}</span></div>
     <h1>{{tagline_1}}<span class="key">{{tagline_2}}</span></h1>
     <p>{{tagline_sub}}</p>
   </div>
-  <div class="phone back"><div class="screen"><img src="{{shot_1}}"></div></div>
-  <div class="phone front"><div class="screen"><img src="{{shot_2}}"></div></div>
+  <div class="phone back">{{device_1}}</div>
+  <div class="phone front">{{device_2}}</div>
+<script>
+{{device_js}}
+paintStatusBars({{source_width}}, {{crop_px}});
+</script>
 </body>
 </html>

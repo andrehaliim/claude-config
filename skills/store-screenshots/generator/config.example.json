@@ -1,7 +1,28 @@
 {
   "locales": ["en", "id"],
-  "source_width": 1080,
-  "crop_top": 100,
+  "targets": {
+    "playstore": {
+      "size": [1080, 1920],
+      "layout": "phone",
+      "device": "android-punch",
+      "source_width": 1080,
+      "crop_top": 100,
+      "banners": {
+        "feature_graphic": [1024, 500],
+        "banner": [1920, 1080]
+      }
+    },
+    "appstore": {
+      "size": [1320, 2868],
+      "layout": "phone",
+      "device": "iphone-island",
+      "source_width": 1320,
+      "crop_top": 186,
+      "banners": {
+        "banner": [1920, 1080]
+      }
+    }
+  },
   "vars": {
     "app_name": "My App",
     "tagline_1": {
@@ -38,15 +59,11 @@
     "blob-2": "rgba(197, 160, 89, 0.10)",
     "glow-1": "rgba(197, 160, 89, 0.28)",
     "glow-2": "rgba(0, 117, 106, 0.55)",
-    "banner-glow-1": "rgba(197, 160, 89, 0.30)",
     "title": "#FFFFFF",
     "subtitle": "#E6D5B8",
     "device": "#0B0F0E",
     "device-edge": "#2A3A36",
-    "icon-ring": "rgba(197, 160, 89, 0.5)",
-    "wallpaper-glow": "rgba(230, 213, 184, 0.9)",
-    "wallpaper-start": "#CFE3DD",
-    "wallpaper-end": "#9CC7BB"
+    "icon-ring": "rgba(197, 160, 89, 0.5)"
   },
   "banner": {
     "shots": ["02_detail", "01_home"]
@@ -56,8 +73,13 @@
       "en": ["Short benefit title", "One line that explains what the screen does"],
       "id": ["Judul manfaat singkat", "Satu baris yang menjelaskan layar ini"]
     },
+    "02_detail": {
+      "en": ["Another clear benefit", "What this screen lets people do"],
+      "id": ["Manfaat jelas lainnya", "Yang bisa dilakukan di layar ini"]
+    },
     "06_widget": {
       "layout": "widget",
+      "targets": ["playstore"],
       "crop": [190, 1850],
       "en": ["Widgets at a glance", "On your home screen"],
       "id": ["Widget sekilas pandang", "Langsung di layar utama"]

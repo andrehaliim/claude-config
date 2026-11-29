@@ -1,0 +1,60 @@
+<!--
+  Decorative elements, drawn over the gradient of background.html and
+  under the caption and the phone. This default draws soft bubbles; a
+  project replaces it with its own custom/decor.html.
+
+  The fragment fills a panorama of {{frames}} frames side by side. In the
+  SVG's coordinates one frame is {{frame_w}} wide and {{frame_h}} tall (the
+  short side of a frame is always 1080), so the whole panorama is
+  {{pano_w}} wide and frame edges are at multiples of {{frame_w}}.
+
+  Rules for a decor.html:
+  - Positions come from frames, frame_w and frame_h, never from fixed
+    numbers: the same file is used for every target size, for any number
+    of frames, and for the landscape banner, where frames is 1. Sizes
+    may be plain numbers, since a frame's short side is always 1080.
+  - Put shapes across the frame edges so they continue from one frame
+    into the next.
+  - In a portrait frame the caption sits between y 120 and 440, across
+    the whole width: keep that band quiet. The phone is 820 wide,
+    centered, from y 440 down, so only 130 on each side of it shows.
+  - On a banner (frame_w larger than frame_h) the icon, tagline and
+    subtitle fill x 120 to 1060, y 230 to 800, and the phones cover the
+    last 900 before the right edge: keep the text block quiet.
+  - Colors come from the theme's CSS variables (var(--accent),
+    var(--blob-1), ...), kept faint so the caption stays readable.
+  - No randomness: every render must give the same picture.
+-->
+<svg viewBox="0 0 {{pano_w}} {{frame_h}}" preserveAspectRatio="none"
+     style="position: absolute; inset: 0; width: 100%; height: 100%"></svg>
+<script>
+(() => {
+  const svg = document.currentScript.previousElementSibling;
+  const frames = {{frames}}, w = {{frame_w}}, h = {{frame_h}};
+  const bubble = (cx, cy, r, fill) => {
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', cx);
+    circle.setAttribute('cy', cy);
+    circle.setAttribute('r', r);
+    circle.style.fill = fill;
+    svg.append(circle);
+  };
+  // One large bubble on every frame edge, alternating bottom and top.
+  for (let edge = 0; edge <= frames; edge++) {
+    const x = edge * w;
+    if (edge % 2) bubble(x - 190, 70, 450, 'var(--blob-1)');
+    else bubble(x + 100, h + 20, 320, 'var(--blob-2)');
+  }
+  // Two small ones per frame, clear of the caption and the phone.
+  for (let frame = 0; frame < frames; frame++) {
+    const x = frame * w;
+    if (w > h) {
+      bubble(x + 0.48 * w, 0.17 * h, 60, 'var(--blob-2)');
+      bubble(x + 0.487 * w, 0.84 * h, 35, 'var(--blob-1)');
+    } else {
+      bubble(x + 0.93 * w, 0.2 * h, 60, 'var(--blob-2)');
+      bubble(x + 0.06 * w, 0.62 * h, 35, 'var(--blob-1)');
+    }
+  }
+})();
+</script>
