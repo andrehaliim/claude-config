@@ -2,8 +2,8 @@
 
 ## Language
 
-- Always reply in **Indonesian (Bahasa Indonesia)**, even when I write my question in another language (English, etc.).
-- Keep code, identifiers, file names, commands, and technical terms as they are; only the explanation is in Indonesian.
+- Always reply in **the same language I used in my latest message** (e.g. English → English, Indonesian → Indonesian).
+- Keep code, identifiers, file names, commands, and technical terms as they are; only the explanation follows my language.
 
 ## Plan before changing anything
 
