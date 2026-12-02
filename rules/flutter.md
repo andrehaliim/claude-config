@@ -57,22 +57,7 @@ Do not change any of the following without explicit permission:
 - Signing & credentials: keystores, `key.properties`, `google-services.json`, `GoogleService-Info.plist`, `.env` files.
 - Application ID / bundle identifier, app name, version (`version:` in `pubspec.yaml`), and app icons.
 
-## 7. UI design changes: mockups first
-
-When I ask to change a UI design, whether a whole screen or a single part (card, dialog, bottom sheet, list item, form, button, app bar, etc.), do not implement right away:
-
-1. Read the current widget and the project's theme (colors, text styles, spacing, radius, fonts, icons) first, so the mockups fit the existing app.
-2. Show **2–4 distinct mockup options** to choose from. Present them visually with the best available tool (inline visual widget or HTML mockup at mobile width). If no visual tool is available, fall back to an ASCII sketch plus a clear description.
-   - Show the current design next to the options for comparison, when practical.
-   - Label each option (A, B, C, ...) with 1–2 sentences on what makes it different (layout, hierarchy, density, style).
-   - Use realistic sample data from the app, not lorem ipsum, and keep the options within the project's theme unless I ask for a new style.
-   - Mockups are previews only. They are not code to copy; the final result is built in Flutter with the project's widgets and theme.
-3. **Stop and wait** for my choice. I may pick one, combine parts of several, or ask for new options.
-4. After I choose, continue with the change plan (`general.md`) for the chosen design, then implement it.
-
-Exception: small, precise tweaks I describe exactly (e.g. "change the padding to 16", "make the title bold") do not need mockups.
-
-## 8. Verify before claiming done
+## 7. Verify before claiming done
 
 After changing code, run (with `fvm` if the project uses FVM):
 
@@ -82,7 +67,7 @@ After changing code, run (with `fvm` if the project uses FVM):
 
 Report the results as they are. If something fails or cannot be run, say so clearly. Do not claim the work is done.
 
-## 9. Hot reload / hot restart via Dart MCP
+## 8. Hot reload / hot restart via Dart MCP
 
 After finishing code edits, apply them to the running app through the Dart MCP server (`dart-mcp-server` tools):
 
@@ -99,7 +84,7 @@ After finishing code edits, apply them to the running app through the Dart MCP s
 3. After reloading, check `get_runtime_errors` and fix any new runtime errors before reporting.
 4. If no app is running or the Dart MCP server is unavailable, do not launch the app yourself. Say clearly that the reload was skipped and why.
 
-## 10. End-of-task report: manual testing steps
+## 9. End-of-task report: manual testing steps
 
 Every time a task that changed code is finished, end the reply with numbered manual testing steps that I can follow myself in the running app, placed **before** the git commit message (the commit message rule lives in `general.md`):
 
@@ -108,6 +93,6 @@ Every time a task that changed code is finished, end the reply with numbered man
 - The expected result for each step.
 - Relevant edge cases to check too (empty data, invalid input, no internet, long text, etc.).
 
-## 11. Build folders
+## 10. Build folders
 
 - Do not run `flutter clean` or delete `build/`, `.dart_tool/`, or `.fvm/` without permission.

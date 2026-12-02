@@ -4,7 +4,7 @@ Personal Claude Code rules and skills, shared across PCs.
 
 | File | Applies to |
 |---|---|
-| `rules/general.md` | All projects: language, plan before changes, code review, commit message, git |
+| `rules/general.md` | All projects: language, plan before changes, UI mockups, code review, commit message, git |
 | `rules/flutter.md` | Flutter/Dart projects only (those with a `pubspec.yaml`) |
 | `skills/store-screenshots/` | `/store-screenshots init`, `render`, `update`: framed screenshots and banners per store (Play Store, App Store, others) |
 

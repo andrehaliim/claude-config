@@ -23,6 +23,27 @@ Before editing, creating, or deleting any file, or running commands that change 
 
 Exceptions (no plan needed): pure questions or explanations, read-only investigation, or when I explicitly say to do it right away (e.g. "langsung saja", "tanpa plan").
 
+## UI design changes: mockups first
+
+Applies to every platform (Flutter, web, React, native iOS/Android, desktop, etc.). When I ask to change a UI design, whether a whole screen or a single part (card, dialog, modal, bottom sheet, list item, form, button, navigation bar, etc.), or its animation/motion (transition, micro-interaction, loading state, gesture feedback), do not implement right away:
+
+1. Read the current UI code and the project's theme/design tokens (colors, text styles, spacing, radius, fonts, icons, existing animation durations and curves) first, so the mockups fit the existing app.
+2. Show distinct mockup options to choose from:
+   - **Count**: if I name a number, show exactly that many. Otherwise show **at least 5**.
+   - Present them visually with the best available tool (inline visual widget or HTML mockup) at the target platform's width (phone, tablet, or desktop). If no visual tool is available, fall back to an ASCII sketch plus a clear description.
+   - Show the current design next to the options for comparison, when practical.
+   - Label each option (A, B, C, ...) with 1–2 sentences on what makes it different (layout, hierarchy, density, style, motion).
+   - Use realistic sample data from the app, not lorem ipsum, and keep the options within the project's theme unless I ask for a new style.
+3. **Animation/motion**: when the change involves motion, the mockups must actually animate (e.g. HTML/CSS/JS), not show static frames:
+   - Give each option a replay control and a slow-motion toggle.
+   - For each option, state the trigger, what moves, the duration, and the easing/curve.
+   - Follow the platform's motion conventions and say how the option behaves when reduced motion is enabled.
+4. Mockups are previews only, not code to copy; the final result is built with the project's own framework, components, and theme.
+5. **Stop and wait** for my choice. I may pick one, combine parts of several, or ask for new options.
+6. After I choose, continue with the change plan (see "Plan before changing anything") for the chosen design, then implement it.
+
+Exception: small, precise tweaks I describe exactly (e.g. "change the padding to 16", "make the title bold", "make the fade 200ms") do not need mockups.
+
 ## Code review
 
 When I ask for a code review, review only (do not edit anything), then report:
