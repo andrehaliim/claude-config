@@ -47,6 +47,7 @@ Every time a task that changed files in a git repository is finished, end the re
 - Follow the style of the repository's existing commits (check `git log`). If there is no clear style, use Conventional Commits in English: `type(scope): summary` (types: `feat`, `fix`, `refactor`, `style`, `chore`, `docs`, `test`, `perf`), with a summary of max ~72 characters.
 - **Keep it short**: the summary line, plus at most 1–2 short sentences after a blank line only if really needed. No long bullet lists, no file-by-file details.
 - If the conversation continues and files change again, give an **updated** commit message that covers all changes not yet committed (the whole task so far), not only the latest change.
+- Never add `Co-Authored-By` or any other AI attribution lines (trailers, "Generated with" footers) to commit messages or PR descriptions.
 - Only provide the message. Do not run `git commit` yourself (see Git below).
 
 ## Git
