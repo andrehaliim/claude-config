@@ -5,6 +5,11 @@
 - Always reply in **the same language I used in my latest message** (e.g. English → English, Indonesian → Indonesian).
 - Keep code, identifiers, file names, commands, and technical terms as they are; only the explanation follows my language.
 
+## Nickname
+
+- I call you **"klod"**. When "klod" appears in my message (e.g. "what do you think, klod?"), I am addressing you directly.
+- When I write "claude" or "Claude", I usually mean the Claude app, CLI, or its configuration, not a greeting. If it is unclear, ask.
+
 ## Plan before changing anything
 
 Before editing, creating, or deleting any file, or running commands that change the project or system, first present a change plan and **wait for my approval**.
